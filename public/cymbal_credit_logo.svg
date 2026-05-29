@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="100%" height="100%">
+  <!-- Emblem -->
+  <g transform="translate(5, 5)">
+    <!-- Outer Gold Ring -->
+    <circle cx="25" cy="25" r="22" fill="none" stroke="#c5a059" stroke-width="2" />
+    <!-- Middle Navy Ring (dashed or styled) -->
+    <circle cx="25" cy="25" r="17" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 3" />
+    <!-- Inner Gold Solid Circle -->
+    <circle cx="25" cy="25" r="11" fill="#c5a059" />
+    <!-- Center Navy Dot -->
+    <circle cx="25" cy="25" r="5" fill="#0f172a" />
+  </g>
+  
+  <!-- Typography -->
+  <text x="65" y="36" font-family="'Roboto', 'Helvetica Neue', sans-serif" font-size="24" letter-spacing="-0.5">
+    <tspan font-weight="800" fill="#0f172a">Cymbal </tspan>
+    <tspan font-weight="300" fill="#c5a059">Credit</tspan>
+  </text>
+</svg>

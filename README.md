@@ -1,6 +1,6 @@
-# Experian™ Smart Assistant | Gemini Live Avatar Integration
+# Cymbal Credit™ AI Assistant | Gemini Live Avatar Integration
 
-An immersive, enterprise-grade simulated Experian Credit Dashboard featuring a real-time, high-fidelity **Gemini Live Multimodal Avatar**. This project demonstrates low-latency WebSocket streaming, Backend-for-Frontend (BFF) token orchestration, Vertex AI Search grounding, and robust transactional database gating for credit dashboards in the UK.
+An immersive, enterprise-grade simulated Cymbal Credit Dashboard featuring a real-time, high-fidelity **Gemini Live Multimodal Avatar**. This project demonstrates low-latency WebSocket streaming, Backend-for-Frontend (BFF) token orchestration, Vertex AI Search grounding, and robust transactional database gating for credit dashboards.
 
 ---
 
@@ -18,7 +18,7 @@ An immersive, enterprise-grade simulated Experian Credit Dashboard featuring a r
 
 ## Overview
 
-The Experian Smart Assistant combines a modern credit intelligence portal with a photorealistic digital avatar that speaks, listens, and reacts to user voice commands in real-time. Instead of typical static chatbots, the Gemini Live Assistant uses a low-latency, bi-directional voice/video stream to deliver a highly responsive customer experience.
+The Cymbal AI Assistant combines a modern credit intelligence portal with a photorealistic digital avatar that speaks, listens, and reacts to user voice commands in real-time. Instead of typical static chatbots, the Gemini Live Assistant uses a low-latency, bi-directional voice/video stream to deliver a highly responsive customer experience.
 
 All conversations are grounded in real-time on the user profile data and official credit guides. When a user asks questions like *"What is my credit score?"* or *"Do I have any urgent alerts?"*, the assistant queries the secure Backend-for-Frontend (BFF) database gateway, producing factually grounded, hallucination-free responses.
 
@@ -31,7 +31,7 @@ The system is built on a secure, decoupled, cloud-native three-tier architecture
 ```mermaid
 flowchart TB
     subgraph ClientBrowser["Client Browser (Browser Tier)"]
-        UI["HTML5/CSS3 UI<br>(Experian Portal)"]
+        UI["HTML5/CSS3 UI<br>(Cymbal Credit Portal)"]
         MSE["MSE Playout<br>(H.264/AAC MP4 Video)"]
         Mic["Web Audio API<br>(16kHz PCM Microphone)"]
     end
@@ -155,31 +155,19 @@ Below is the complete high-fidelity JSON model representing the user profile sch
 
 ```json
 {
-  "userId": "test_user",
-  "firstName": "Jane",
-  "lastName": "Doe",
-  "creditScore": 785,
-  "creditRating": "Excellent",
-  "scoreRating": "Excellent",
-  "totalDebt": 12450.75,
-  "openAccounts": 6,
-  "paymentHistory": 100.0,
-  "activeAlertsCount": 2,
-  "recentInquiries": 1,
-  "creditUtilization": 14.2,
+  "name": "Jane Doe",
+  "credit_score": 785,
+  "rating": "Excellent",
+  "next_update_date": "2026-06-25",
+  "late_payments": 0,
+  "credit_utilization": 14.2,
+  "total_balance": 12450.75,
+  "credit_limit": 85000.00,
+  "credit_age_months": 64,
+  "hard_inquiries": 1,
   "alerts": [
-    {
-      "id": "alert_01",
-      "title": "New credit account opened",
-      "impact": "Neutral",
-      "date": "2026-05-15T10:30:00Z"
-    },
-    {
-      "id": "alert_02",
-      "title": "Hard inquiry recorded",
-      "impact": "Low",
-      "date": "2026-05-20T08:15:00Z"
-    }
+    "New credit account opened",
+    "Hard inquiry recorded"
   ]
 }
 ```
@@ -188,19 +176,17 @@ Below is the complete high-fidelity JSON model representing the user profile sch
 
 | Property Name | Type | Example Value | Description |
 | :--- | :--- | :--- | :--- |
-| `userId` | String | `"test_user"` | Unique system identifier for the user profile. |
-| `firstName` | String | `"Jane"` | User first name. |
-| `lastName` | String | `"Doe"` | User last name. |
-| `creditScore` | Integer | `785` | Experian credit score rating (Range: 0-999 for UK). |
-| `creditRating` | String | `"Excellent"` | Qualitative rating category based on UK tiers. |
-| `scoreRating` | String | `"Excellent"` | Compatibility mapping for frontend clients. |
-| `totalDebt` | Double | `12450.75` | Combined outstanding credit debt across accounts (GBP). |
-| `openAccounts` | Integer | `6` | Total number of active open credit lines and accounts. |
-| `paymentHistory` | Double | `100.0` | Percentage of successful, on-time payments. |
-| `activeAlertsCount` | Integer | `2` | Total number of active alerts in user file. |
-| `recentInquiries` | Integer | `1` | Number of hard inquiries registered in the last 6 months. |
-| `creditUtilization` | Double | `14.2` | Active revolving credit balances divided by limits (%). |
-| `alerts` | Array (Object) | `[...]` | Array of credit monitoring alert events (see JSON). |
+| `name` | String | `"Jane Doe"` | User full name. |
+| `credit_score` | Integer | `785` | Cymbal Credit credit score rating (Range: 300-850). |
+| `rating` | String | `"Excellent"` | Qualitative rating category based on credit score. |
+| `next_update_date` | String | `"2026-06-25"` | Date of the next credit score refresh. |
+| `late_payments` | Integer | `0` | Number of late payments registered. |
+| `credit_utilization` | Double | `14.2` | Active revolving credit balances divided by limits (%). |
+| `total_balance` | Double | `12450.75` | Combined outstanding credit debt across accounts (GBP). |
+| `credit_limit` | Double | `85000.00` | Total credit limit available across all accounts (GBP). |
+| `credit_age_months` | Integer | `64` | Age of the oldest credit account in months. |
+| `hard_inquiries` | Integer | `1` | Number of hard inquiries registered in the last 12 months. |
+| `alerts` | Array (String) | `["New credit account opened", "Hard inquiry recorded"]` | Array of credit monitoring alert messages. |
 
 ---
 
@@ -220,8 +206,8 @@ First, define the required environment variables in your terminal session:
 ```bash
 export GCP_PROJECT_ID="[YOUR_PROJECT_ID]"
 export GCP_REGION="[YOUR_REGION]"
-export SERVICE_NAME="[YOUR_SERVICE_NAME]"
-export SA_NAME="[YOUR_SA_NAME]"
+export SERVICE_NAME="cymbalcredit-ui"
+export SA_NAME="cymbalcredit-sa"
 export DATABASE_REGION="[YOUR_DATABASE_REGION]"
 ```
 
@@ -244,11 +230,11 @@ gcloud services enable \
 ---
 
 ### Step 2: Initialize Cloud Datastore Database
-Create your database instance inside your target project (configured in Firestore in Datastore Mode):
+Create your named database instance inside your target project (configured in Firestore in Datastore Mode):
 
 ```bash
 # Initialize Datastore database instance
-gcloud datastore databases create --location=$DATABASE_REGION
+gcloud firestore databases create --database="cymbalcredit" --location=us-central1 --type="datastore-mode"
 ```
 
 ---
@@ -256,20 +242,26 @@ gcloud datastore databases create --location=$DATABASE_REGION
 ### Step 3: Seed Simulated User Data
 Run this python seeding script locally or in Cloud Shell to populate the `test_user` dossier.
 
+Create and activate a virtual environment:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
 Install the required client library dependency:
 ```bash
 pip install google-cloud-datastore
 ```
 
-Create a script named `seed_data.py` and run it:
+Create a script named `seed_cymbal_data.py` and run it:
 ```python
-# seed_data.py
+# seed_cymbal_data.py
 import os
 from google.cloud import datastore
 
-def seed_database(project_id):
-    # Initialize the Datastore Client targeting your project
-    client = datastore.Client(project=project_id)
+def seed_database(project_id, database_id):
+    # Initialize the Datastore Client targeting your project and database
+    client = datastore.Client(project=project_id, database=database_id)
     
     # Define the Entity Key under kind "UserCreditInfo" for "test_user"
     key = client.key("UserCreditInfo", "test_user")
@@ -277,46 +269,37 @@ def seed_database(project_id):
     # Create/Update the entity
     user_profile = datastore.Entity(key=key)
     user_profile.update({
-        "userId": "test_user",
-        "firstName": "Jane",
-        "lastName": "Doe",
-        "creditScore": 785,
-        "creditRating": "Excellent",
-        "scoreRating": "Excellent",
-        "totalDebt": 12450.75,
-        "openAccounts": 6,
-        "paymentHistory": 100.0,
-        "activeAlertsCount": 2,
-        "recentInquiries": 1,
-        "creditUtilization": 14.2,
+        "name": "Jane Doe",
+        "credit_score": 785,
+        "rating": "Excellent",
+        "next_update_date": "2026-06-25",
+        "late_payments": 0,
+        "credit_utilization": 14.2,
+        "total_balance": 12450.75,
+        "credit_limit": 85000.00,
+        "credit_age_months": 64,
+        "hard_inquiries": 1,
         "alerts": [
-            {
-                "id": "alert_01",
-                "title": "New credit account opened",
-                "impact": "Neutral",
-                "date": "2026-05-15T10:30:00Z"
-            },
-            {
-                "id": "alert_02",
-                "title": "Hard inquiry recorded",
-                "impact": "Low",
-                "date": "2026-05-20T08:15:00Z"
-            }
+            "New credit account opened",
+            "Hard inquiry recorded"
         ]
     })
     
     # Commit the transactional write
     client.put(user_profile)
-    print("Successfully populated \"test_user\" credit profile in Cloud Datastore!")
+    print(f"Successfully populated \"test_user\" credit profile in Cloud Datastore (database: {database_id})!")
 
 if __name__ == "__main__":
     project_id = os.environ.get("GCP_PROJECT_ID")
+    database_id = os.environ.get("DATABASE_ID", "cymbalcredit")
     if not project_id:
         raise ValueError("GCP_PROJECT_ID environment variable is not set.")
-    seed_database(project_id)
+    seed_database(project_id, database_id)
 ```
 ```bash
-python3 seed_data.py
+export GCP_PROJECT_ID="[YOUR_PROJECT_ID]"
+export DATABASE_ID="cymbalcredit"
+python3 seed_cymbal_data.py
 ```
 
 ---
@@ -331,13 +314,13 @@ gcloud builds submit --tag gcr.io/$GCP_PROJECT_ID/$SERVICE_NAME:latest .
 ---
 
 ### Step 5: Deploy to Cloud Run with Least Privilege
-Deploy the container securely, utilizing a dedicated, least-privilege Service Account (SA), disabled unauthenticated public entry, and localized load balancer ingress limits:
+Deploy the container securely, utilizing a dedicated, least-privilege Service Account (SA), disabled unauthenticated public entry, and direct Identity-Aware Proxy (IAP) integration:
 
 ```bash
 # 1. Create a dedicated Service Account for the BFF service
 gcloud iam service-accounts create $SA_NAME \
-    --description="Runtime identity for the Experian Avatar BFF Gateway" \
-    --display-name="Experian BFF SA"
+    --description="Runtime identity for the Cymbal Credit Avatar BFF Gateway" \
+    --display-name="Cymbal Credit BFF SA"
 
 # 2. Bind minimum required roles to the new service account
 # Datastore access role
@@ -350,22 +333,38 @@ gcloud projects add-iam-policy-binding $GCP_PROJECT_ID \
     --member="serviceAccount:$SA_NAME@$GCP_PROJECT_ID.iam.gserviceaccount.com" \
     --role="roles/aiplatform.user"
 
-# 3. Deploy the BFF Container to Cloud Run
+# 3. Grant IAP Service Agent permission to invoke the Cloud Run service (required for IAP + no-allow-unauthenticated)
+# Get your project number first
+export GCP_PROJECT_NUMBER=$(gcloud projects describe $GCP_PROJECT_ID --format="value(projectNumber)")
+
+gcloud run services add-iam-policy-binding $SERVICE_NAME \
+    --region=$GCP_REGION \
+    --member="serviceAccount:service-$GCP_PROJECT_NUMBER@gcp-sa-iap.iam.gserviceaccount.com" \
+    --role="roles/run.invoker"
+
+# 4. Deploy the BFF Container to Cloud Run with IAP enabled
 gcloud run deploy $SERVICE_NAME \
     --image gcr.io/$GCP_PROJECT_ID/$SERVICE_NAME:latest \
     --region $GCP_REGION \
     --no-allow-unauthenticated \
     --service-account=$SA_NAME@$GCP_PROJECT_ID.iam.gserviceaccount.com \
-    --ingress=internal-and-cloud-load-balancing
+    --iap
 ```
 
 > [!IMPORTANT]
-> **Identity-Aware Proxy (IAP) Setup for Enterprise Access:**
-> Enforcing `--no-allow-unauthenticated` secures the server completely. To access the application:
-> 1. Set up an **HTTPS External Application Load Balancer (ALB)**.
-> 2. Configure your **OAuth Consent Screen** and register OAuth Credentials inside your GCP console.
-> 3. Enable **Identity-Aware Proxy (IAP)** on your ALB backend service.
-> 4. Grant the `IAP-secured Web App User` role to your authorized user groups or corporate directory identities.
+> **Identity-Aware Proxy (IAP) User Authorization:**
+> Enabling `--iap` and `--no-allow-unauthenticated` secures the server completely. To authorize users to access the application, you must grant them the `IAP-secured Web App User` role (`roles/iap.httpsResourceAccessor`).
+>
+> Run the following command to authorize a user:
+> ```bash
+> gcloud beta iap web add-iam-policy-binding \
+>     --member="user:USER_EMAIL" \
+>     --role="roles/iap.httpsResourceAccessor" \
+>     --region=$GCP_REGION \
+>     --resource-type="cloud-run" \
+>     --service=$SERVICE_NAME
+> ```
+> *(Replace `USER_EMAIL` with the actual user's email address, e.g., `jane.doe@example.com`)*
 
 ---
 
