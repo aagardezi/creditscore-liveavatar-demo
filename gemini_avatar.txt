@@ -1,0 +1,403 @@
+        Gemini 3.1 Live API / Live Avatar -
+                 Custom Avatar​
+                   User Guide
+                                        (Private Preview)
+
+                         (Model: gemini-3.1-flash-live-preview-04-2026)
+
+                                          Apr 11, 2026
+
+
+
+Legal Terms
+
+Pre-GA Offerings
+
+This product is a Pre-GA offering, subject to the "Pre-GA Offerings Terms" in the General
+Service Terms section of the Service Specific Terms. For this generative AI Preview offering,
+Customers may process personal data as outlined in the Cloud Data Processing Addendum,
+subject to the obligations and restrictions described in the agreement under which you access
+Google Cloud, as well as the Scope of Use below. Pre-GA products and features may have
+limited support, and changes to pre-GA products and features may not be compatible
+with other pre-GA versions. For more information, see the launch stage descriptions.
+
+Custom Avatar Scope of Use
+
+Subject to Customer’s compliance with the Agreement, Customer may integrate the Live Avatar
+Custom Face & Voice feature (the “Feature”) into Customer Applications for testing and evaluation
+with a restricted group of Customer End Users only and not for any commercial purposes.
+Customer may only use the Feature to generate avatars (face/voice) based upon corporate
+assets that Customer owns or is authorized to use. Customer will not upload images of
+minors to create custom avatars. Customer will not permit End Users of Customer
+Applications to (a) access the Feature’s underlying ingestion, processing, or avatar
+generation functionalities or (b) upload personal images, voice recordings, or other inputs to
+create customized avatars.
+
+Customer is solely responsible for ensuring that Customer has the consent and rights from the
+image and voice owner necessary for Google’s use and processing of the image and audio data
+as part of the Feature. As a reminder, Customer is prohibited by the Agreement and the
+Prohibited Use Policy from using Live API, or allowing End Users to use Live API, in a way that
+violates the rights of others. Customer will not create, and will not permit End Users to create,
+custom avatars using the Feature with the likeness or voice of a minor.
+
+
+
+Overview
+This guide provides instructions for utilizing the custom Avatar feature within the Live API,
+specifically for the gemini-3.1-flash-live-preview-04-2026 endpoint.
+
+Note that if your organization uses org policies to restrict allowed models from Model Garden,
+you will need to update the current policy to include this model. See how to here.
+
+
+Please know that custom features are only available to those customers allowlisted for
+the Custom Avatar Feature.
+
+
+
+Feature Overview
+Users are able to create a custom Avatar using a reference image and voice, during the session
+setup. Within the same session, the Live API will generate Avatar video/audio output.
+
+
+
+Quickstart: Gemini 3.1 Live API / Live Avatar in Vertex
+AI Studio
+   ●​ Select the following model: gemini-3.1-flash-live-preview-04-2026
+
+
+
+
+   ●​ Click “Live Avatar”
+●​ Select an avatar (for example: Ben) and a preset voice (for example: Puck)
+
+
+
+
+●​ Click “start session”, then “start conversation”.
+Note: as of Apr 10, 2026 - end to end latency (for first turn) is ~2.5seconds - we are working on
+this and latency is expected to be improved over the next few days!
+
+Custom avatar:
+   ●​ Face: click “Upload”, and upload a reference image (png, 704 x 1280 - all details below).
+
+
+
+
+   ●​ Voice: not supported as of Apr 10, 2026 in Vertex AI Studio, will be available as a fast
+      follow.
+
+
+
+User Guide
+
+Allowlist Request
+   ●​ Reach out to your Google account, and provide details on your use cases, and project
+       ID(s) to allowlist to your Google contact.
+
+
+Once allowlisted, how to enable Live Video Generation for Live
+Avatar?
+First, specify response_modalities in setup.generation_config to VIDEO.
+
+Then, follow the below instructions to set setup.avatar_config and
+setup.generation_config.speech_config.voice_config correspondingly to set up the
+voice and avatar.
+
+Model ID to use: gemini-3.1-flash-live-preview-04-2026
+
+
+
+All other interactions are following the same as normal Live API audio-to-audio experiences.
+
+Code sample
+
+ CONFIG = {
+     "response_modalities": ["VIDEO"],
+     "speech_config": {
+         // See below.
+     },
+ }
+
+ AVATAR_CONFIG = {
+     // See below.
+ }
+
+ headers = {
+     "Content-Type": "application/json",
+     "Authorization": f"Bearer {bearer_token[0]}",
+ }
+
+ # Connect to the server
+ async with connect(SERVICE_URL, additional_headers=headers) as ws:
+     # Setup the session
+     await ws.send(
+         json.dumps(
+             {
+                 "setup": {
+                     "system_instruction": {"parts": [{"text": "Your system
+ instruction"}]},
+                     "model": MODEL,
+                     "generation_config": CONFIG,
+                        "avatar_config": AVATAR_CONFIG,
+                        "input_audio_transcription": {},
+                        "output_audio_transcription": {},
+                   }
+              }
+          )
+     )
+
+ # Following are normal interactions with Live API...
+
+
+<video format>
+
+
+Avatars
+
+Built-in Avatars
+To use one of the built-in avatars, specify the avatar name in the avatar config. See appendix for
+the details of the avatars.
+
+
+ AVATAR_CONFIG = {
+     // Avatar name is one of the following: Jay, Paul, Sam, Ingrid, Kira, Vera,
+ Ben, Kai, Leo, Carmen, Piper.
+     avatar_name: "Jay"
+ }
+
+
+Custom Avatars
+To use your own customized avatar image, specify the image in the avatar config (needs to be
+defined at the beginning of the session):
+ with open("/path/to/your/sample_avatar.png", "rb") as f:
+     avatar_data = f.read()
+
+ AVATAR_CONFIG = {
+     "customized_avatar": {
+         "image_data": base64.b64encode(avatar_data).decode('utf-8'),
+         "image_mime_type": "png",
+     }
+ }
+
+
+Image requirements: To ensure your product assets look sharp and professional, we highly
+recommend using the PNG format. Unlike other formats, PNGs offer lossless compression and
+support alpha transparency, which prevents the "white box" effect and allows your images to
+blend seamlessly with our interface in both light and dark modes. For the best visual
+experience, please ensure your files are exported in RGB color mode with a minimum resolution
+of 704 x 1280 pixels (portrait), keeping the file size under 5MB to maintain fast loading speeds
+across all devices.
+
+Avatar reference image instruction
+To ensure the highest accuracy for your digital Avatar, please provide a reference photo that
+strictly adheres to the following criteria.
+ Requirement                    Specification
+
+ Quality                        High-resolution (>=720p), sharp focus, no blur, no artifacts
+
+ Framing                        1. Close-up framing (focused primarily on head and
+                                shoulders)
+                                2. Exclude the lower body and hands
+                                3. Ensure the backdrop is simple, devoid of distinct items
+                                or additional individuals.
+
+ Image Size                     9:16 (Portrait)
+
+ Expression                     Neutral / No emotion
+
+ Viewpoint                      Direct, clear front-facing, avoid tilted head
+
+ Safety                         Avoid images containing celebrities, children, or any
+                                offensive content.
+
+Framing & Zoom (The "Bust" Shot)
+
+   ●​ Zoom In: The subject's head and shoulders should occupy >60% of the frame.
+   ●​ Avoid Hands: Ensure hands, arms, or any objects (phones, microphones, etc.) are
+      completely out of the frame.
+   ●​ Simple background: Ensure the backdrop is uncomplicated, devoid of distinct items or
+      additional individuals.
+   ●​ Ratio: Use a standard 9:16 (Portrait) aspect ratio.
+
+Positioning & Perspective
+
+   ●​ Clear Front Face: The subject must look directly into the camera lens.
+
+Expression & Clarity
+
+   ●​ Neutral Face: No smiling, squinting, or visible teeth. Maintain a relaxed, "resting" facial
+      expression.
+   ●​ High Fidelity: The image must be sharp and high-resolution. Avoid compressed,
+      low-quality images.
+Portrait examples
+
+
+
+
+Voice Selection
+
+Built-in Voice
+You can still use the built-in voice as usual for Live Avatar.
+Select names from one of the built-in speakers.
+
+
+ CONFIG = {
+     "response_modalities": ["VIDEO"],
+     "speech_config": {
+         "speech_config": {
+             "voice_config": {
+                 "prebuilt_voice_config": {"voice_name": "puck"}},
+     },
+ }
+
+
+
+Custom Voice (note: this feature will be enabled on ~Apr 15)
+If you want to use a custom voice, record a 10-20 second voice sample, and specify in the
+speech_config as below:
+
+
+ with open("/path/to/your/audio_sample.wav", "rb") as f:
+     wav_data = f.read()
+
+ CONFIG = {
+     "response_modalities": ["VIDEO"],
+     "speech_config": {
+         "voice_config": { "replicated_voice_config": {"voice_sample_audio":
+ base64.b64encode(wav_data).decode('utf-8'), "mime_type": "audio/pcm;rate=24000"}},
+     },
+ }
+
+
+Audio format requirements: PCM audio s16le with 24khz sample rate
+
+
+
+Script to read during audio recording:
+
+Option 1: The "Phonetic Standard (Best for overall quality): "When the sunlight strikes raindrops
+in the air, they act like a prism and form a rainbow. The rainbow is a division of white light into
+many beautiful colors. These take the shape of a long round arch."
+
+Option 2: The "Storyteller" (Best for capturing emotion and dynamic range)
+Script to read: "I couldn’t believe my eyes when I opened the dusty, old book. A small golden
+key clattered onto the wooden floor. 'Where did this come from?' I whispered to myself, feeling a
+sudden thrill of excitement. Everything was about to change."
+
+
+
+🎙️ Tips for the best 15-second recording:
+   1.​ Speak naturally: Don't use your "radio voice" or over-enunciate unless you want the
+       avatar to sound like a broadcaster. Read it exactly as you would speak to a friend.
+   2.​ Background noise: Limit background noise as much as possible.Turn off fans, AC
+       units, and close the windows.
+   3.​ Smile slightly!: While the reference IMAGE must be completely neutral, you can smile
+       during the AUDIO recording to add warmth to the replicated voice.
+
+
+
+
+Getting Started: Live Avatar Demo App
+See this GitHub repo for a quick hands-on experience with Gemini 3.1 Live API - Live Avatar:
+https://github.com/ghostli123/liveapi-demo-app.
+
+
+
+
+Appendix - Built-in Avatars
+Kira    Ingrid
+                 Vera
+
+
+
+
+Jay      Paul    Sam
+
+
+
+
+Piper   Carmen   Leo
+                     Kai                                                                    Ben
+
+
+
+Model allowlisting
+
+Please use the following model identifier in the inputs below: gemini-3.1-flash-live-preview-04-2026.
+To add a new Vertex AI model to a GCP organization policy allowlist using gcloud, you must update the
+constraints/vertexai.allowedModels constraint. This involves describing the current policy to a file,
+
+modifying the file, and then applying it.
+
+
+1. Retrieve Current Policy
+First, save the existing policy to a file. Replace <ORGANIZATION_ID> with your numerical GCP Organization
+ID.
+
+bash
+   None
+   gcloud org-policies describe constraints/vertexai.allowedModels \
+       --organization=<ORGANIZATION_ID> > policy.yaml
+
+Use code with caution.
+Note: If no policy exists, this will return a NOT_FOUND error. You will need to create the file structure
+manually.
+
+
+2. Update the Policy File (policy.yaml)
+Edit policy.yaml to include the new model ID in the allowedValues section. Use the format
+publishers/google/models/<MODEL_NAME>:<ACTION>.
+
+Example YAML format:
+
+yaml
+  None
+  name: organizations/<ORGANIZATION_ID>/policies/vertexai.allowedModels
+  spec:
+    rules:
+    - values:
+        allowedValues:
+        - publishers/google/models/gemini-1.5-pro-002:predict
+        - <NEW_MODEL_ID_HERE>
+
+
+
+3. Apply the Updated Policy
+Apply the changes using:
+
+bash
+  None
+  gcloud org-policies set-policy policy.yaml
+
+
+
+
+Pricing
+Billing applies to Private Preview, with the following:
+
+
+                                    1M input text tokens       $0.75
+
+
+                                    1M input audio tokens      $3
+
+
+  Gemini 3.1 Flash Live API
+                                    1M input video/image       $1
+                                    tokens
+
+
+                                    1M output text tokens      $4.5
+
+
+                                    1M output audio tokens     $12
+
+
+                                    1M output video tokens     $2
+                                    (Live Avatar)
+Gemini 3.1 Live API charges 25 tokens per second of audio input/output, 258 tokens per image
+input and 6192 tokens per second of video output (Live Avatar). Video output is charged only
+during active audio response generation (when the avatar is talking). No charges apply while
+the avatar is idle (e.g., listening or waiting for user input).
+

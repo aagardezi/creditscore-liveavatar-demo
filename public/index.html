@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experian™ | Free Credit Score & Credit Reports</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <div class="brand-logo" style="display: flex; align-items: center;">
+                <img src="experian_logo.svg" alt="Experian Logo" style="height: 35px; width: auto;">
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active">Consumer</a>
+                <a href="#" class="nav-link">Business</a>
+                <a href="#" class="nav-link">Help & Support</a>
+            </nav>
+             <div class="nav-cta">
+                 <button class="btn btn-secondary" id="btn-signin">Sign In</button>
+                 <button class="btn btn-primary btn-magenta">Sign Up Free</button>
+             </div>
+         </div>
+     </header>
+
+     <!-- Hero Section (Landing) -->
+     <section class="hero-section" id="hero-landing-section">
+         <div class="container hero-container">
+             <div class="hero-content">
+                 <h1>Your credit score. <br><span class="text-magenta">Free. Forever.</span></h1>
+                 <p class="hero-subtitle">Get your free Experian Credit Score and find out how lenders may see you. Check it as often as you like — it won't affect your score.</p>
+                 
+                 <div class="hero-actions">
+                     <button class="btn btn-primary btn-large btn-magenta" id="btn-get-score-landing">Get Your Free Credit Score</button>
+                 </div>
+                 
+                 <p class="hero-small-text">No credit card needed. Takes just 2 minutes.</p>
+             </div>
+             <div class="hero-image-placeholder">
+                 <div class="score-gauge">
+                     <div class="score-number">Excellent</div>
+                     <div class="score-value">999</div>
+                     <div class="score-label">Experian Score</div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- Logged In Dashboard (Hidden by default) -->
+     <section class="dashboard-section hidden" id="dashboard-section">
+         <div class="container dashboard-container">
+             <div class="dashboard-header">
+                 <h2>Welcome back, <span id="user-name">Alex Mercer</span></h2>
+                 <p>Here is your Experian Credit Report overview as of today.</p>
+             </div>
+             
+             <div class="dashboard-grid">
+                 <!-- Credit Score Card -->
+                 <div class="db-card score-card">
+                     <h3>Experian Credit Score</h3>
+                     <div class="score-display">
+                         <div class="score-gauge-container">
+                             <div class="score-gauge-db" id="score-gauge-db">
+                                 <span class="score-value-db" id="score-value-db">---</span>
+                                 <span class="score-rating-db" id="score-rating-db">---</span>
+                             </div>
+                         </div>
+                         <div class="score-details">
+                             <p>Next update: <strong id="next-update-date">---</strong></p>
+                             <p>Score range: <strong>300 - 850</strong></p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Alerts Card -->
+                 <div class="db-card alerts-card">
+                     <h3>Recent Notifications & Alerts</h3>
+                     <ul class="alerts-list" id="alerts-list">
+                         <!-- Alerts populated dynamically -->
+                     </ul>
+                 </div>
+             </div>
+
+             <!-- Credit Factors Grid -->
+             <h3 class="factors-title">Key Credit Factors</h3>
+             <div class="factors-grid">
+                 <div class="factor-card">
+                     <div class="factor-icon">⏱️</div>
+                     <div class="factor-info">
+                         <h4>Payment History</h4>
+                         <p class="factor-status status-excellent" id="factor-payment-history">Excellent</p>
+                         <p class="factor-desc">0 late payments</p>
+                     </div>
+                 </div>
+                 <div class="factor-card">
+                     <div class="factor-icon">📊</div>
+                     <div class="factor-info">
+                         <h4>Credit Utilization</h4>
+                         <p class="factor-status status-good" id="factor-utilization">Good</p>
+                         <p class="factor-desc" id="factor-utilization-desc">---% (£--- / £---)</p>
+                     </div>
+                 </div>
+                 <div class="factor-card">
+                     <div class="factor-icon">📅</div>
+                     <div class="factor-info">
+                         <h4>Credit History Age</h4>
+                         <p class="factor-status status-fair" id="factor-age">Fair</p>
+                         <p class="factor-desc" id="factor-age-desc">--- months (--- years)</p>
+                     </div>
+                 </div>
+                 <div class="factor-card">
+                     <div class="factor-icon">🔍</div>
+                     <div class="factor-info">
+                         <h4>Hard Inquiries</h4>
+                         <p class="factor-status status-poor" id="factor-inquiries">Poor</p>
+                         <p class="factor-desc" id="factor-inquiries-desc">--- in last 12 mo.</p>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+    <!-- Core Product Grid -->
+    <section class="product-grid">
+        <div class="container">
+            <h2 class="section-title">How Experian can help you</h2>
+            <div class="grid-layout">
+                <div class="product-card">
+                    <div class="card-icon">💳</div>
+                    <h3>Compare Credit Cards</h3>
+                    <p>Find cards tailored to your credit profile and check your eligibility before you apply.</p>
+                    <a href="#" class="card-link">Compare cards &rarr;</a>
+                </div>
+                <div class="product-card">
+                    <div class="card-icon">💰</div>
+                    <h3>Compare Loans</h3>
+                    <p>Compare personal loans from top lenders and see your chances of approval instantly.</p>
+                    <a href="#" class="card-link">Compare loans &rarr;</a>
+                </div>
+                <div class="product-card">
+                    <div class="card-icon">🏠</div>
+                    <h3>Compare Mortgages</h3>
+                    <p>Find the right mortgage rate and get an agreement in principle in just a few taps.</p>
+                    <a href="#" class="card-link">Compare mortgages &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Replica -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="#">Free Credit Score</a>
+                    <a href="#">Experian Boost</a>
+                    <a href="#">Credit Cards</a>
+                    <a href="#">Loans</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Regulatory Information</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="#">Customer Support</a>
+                    <a href="#">Media Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Experian. All rights reserved. Experian is a registered trademark.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Bubble -->
+    <div class="chatbot-bubble" id="chatbot-bubble" title="Talk to Gemini Live Avatar">
+        <div class="bubble-icon">💬</div>
+        <div class="bubble-pulse"></div>
+    </div>
+
+     <!-- Chatbot Drawer Window -->
+     <div class="chatbot-window" id="chatbot-window">
+         <!-- Video / Avatar Viewport Container -->
+         <div class="avatar-viewport-container">
+             <!-- Empty placeholder if avatar is not running -->
+             <div class="avatar-placeholder" id="avatar-placeholder">
+                 <div class="placeholder-icon">👤</div>
+                 <p style="font-size: 15px; font-weight: 700;">Experian AI Assistant</p>
+                 <p style="font-size: 12px; opacity: 0.8; margin-top: 4px; max-width: 80%;">Tap the connect pill below to begin your live conversation.</p>
+             </div>
+             
+             <!-- Silent Autoplay Playout Unlocker Video element -->
+             <video id="silent-unlocker" playsinline src="/silent.mp4" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none;"></video>
+ 
+             <!-- Main Viewport Video element -->
+             <video id="avatar-viewport" autoplay playsinline class="avatar-viewport" style="z-index: 1;" alt="Gemini Live Avatar"></video>
+             
+             <!-- Floating Header Overlay -->
+             <div class="floating-header">
+                 <div class="floating-title">AI Assistant</div>
+                 <div class="floating-actions">
+                     <button class="icon-btn" id="btn-settings-toggle" title="Settings">⚙️</button>
+                     <button class="icon-btn" id="btn-transcript-toggle" title="Toggle Transcript">📄</button>
+                     <button class="icon-btn btn-close-avatar" id="btn-close" title="Close Drawer">&times;</button>
+                 </div>
+             </div>
+ 
+             <!-- Floating Settings Panel (Hidden by default) -->
+             <div class="floating-settings hidden" id="settings-panel">
+                 <h4>Configuration</h4>
+                 <div class="setting-group">
+                     <label for="avatar-select">Avatar:</label>
+                     <select id="avatar-select" class="form-control">
+                         <option value="Jay">Jay</option>
+                         <option value="Kira">Kira</option>
+                         <option value="Ben">Ben</option>
+                         <option value="Ingrid">Ingrid</option>
+                         <option value="Vera">Vera</option>
+                         <option value="Paul">Paul</option>
+                         <option value="Sam">Sam</option>
+                         <option value="Piper">Piper</option>
+                         <option value="Carmen">Carmen</option>
+                         <option value="Leo">Leo</option>
+                         <option value="Kai">Kai</option>
+                     </select>
+                 </div>
+                 <div class="setting-group" style="margin-top: 10px;">
+                     <label for="voice-select">Voice:</label>
+                     <select id="voice-select" class="form-control">
+                         <option value="puck">Puck (Default)</option>
+                         <option value="charon">Charon</option>
+                         <option value="kore">Kore</option>
+                         <option value="fenrir">Fenrir</option>
+                         <option value="aoede">Aoede</option>
+                     </select>
+                 </div>
+             </div>
+ 
+             <!-- Floating Pill Action Button (Replaces btnToggleSession / statusOverlay) -->
+             <button id="btn-toggle-session" class="status-pill">
+                 <span class="status-dot-pill" id="status-dot-pill"></span>
+                 <span id="status-pill-text">Connect Assistant</span>
+             </button>
+ 
+             <!-- Floating Transcript Panel (Hidden by default) -->
+             <div class="floating-transcript hidden" id="transcript-panel">
+                 <div class="transcript-header">
+                     <h4>Conversation Transcript</h4>
+                     <button class="btn-close-transcript" id="btn-close-transcript">&times;</button>
+                 </div>
+                 <div class="transcript-body" id="transcript-body">
+                     <p class="transcript-placeholder">Transcripts of your conversation will appear here in real-time.</p>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+
+
+    <!-- JavaScript Link -->
+    <script src="client.js?v=16"></script>
+</body>
+</html>
