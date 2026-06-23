@@ -42,6 +42,15 @@ if (btnCloseTranscript) {
     });
 }
 
+function logToServer(level, message) {
+    console.log(`[${level}]`, message);
+    fetch('/api/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ level, message })
+    }).catch(err => console.error("Failed to send log to server:", err));
+}
+
 // State Variables
 let isSessionActive = false;
 let ws = null;
@@ -77,6 +86,7 @@ const dashboardSection = document.getElementById('dashboard-section');
 
 async function executeSignIn() {
     try {
+        logToServer('INFO', 'executeSignIn starting...');
         appendSystemMessage("Authenticating and retrieving credit score...");
         const response = await fetch('/api/user-credit-info');
         if (!response.ok) {
@@ -84,7 +94,7 @@ async function executeSignIn() {
         }
         const data = await response.json();
         loggedInUserProfile = data;
-        console.log("Logged in user profile successfully loaded:", loggedInUserProfile);
+        logToServer('INFO', `Logged in user profile successfully loaded: ${JSON.stringify(loggedInUserProfile)}`);
         
         // Populate Dashboard UI
         document.getElementById('user-name').textContent = loggedInUserProfile.name;
@@ -143,6 +153,7 @@ async function executeSignIn() {
         // Transition view
         heroLandingSection.classList.add('hidden');
         dashboardSection.classList.remove('hidden');
+        logToServer('INFO', 'Transitioned UI view to Dashboard.');
         
         // Update navbar Sign In button to reflect Logged In
         btnSignIn.textContent = "Sign Out";
@@ -156,7 +167,7 @@ async function executeSignIn() {
         }, 1000);
         
     } catch (err) {
-        console.error("Sign in execution failed:", err);
+        logToServer('ERROR', `Sign in execution failed: ${err.message}`);
         appendSystemMessage("Authentication failed: " + err.message);
     }
 }
@@ -260,7 +271,7 @@ async function startSession() {
         ws = new WebSocket(wsUrl);
 
         ws.onopen = () => {
-            console.log('WebSocket connection successfully established.');
+            logToServer('INFO', 'WebSocket connection successfully established.');
             sendSetupPayload();
             
             // Start adaptive playout monitoring loop
@@ -286,10 +297,10 @@ async function startSession() {
                     if (typeof textData === "string") {
                         handleServerMessage(JSON.parse(textData));
                     } else {
-                        appendSystemMessage(`[WS Warning] Non-string after conversion: ${typeof textData}`);
+                        logToServer('WARN', `[WS Warning] Non-string after conversion: ${typeof textData}`);
                     }
                 } catch (err) {
-                    appendSystemMessage(`[WS Error] Failed to process queued message: ${err.message}`);
+                    logToServer('ERROR', `[WS Error] Failed to process queued message: ${err.message}`);
                 }
             }
 
@@ -302,12 +313,12 @@ async function startSession() {
         };
 
         ws.onerror = (err) => {
-            console.error('WebSocket encountered error:', err);
+            logToServer('ERROR', `WebSocket encountered error: ${err.message || 'Check connection'}`);
             appendSystemMessage('Connection error occurred. Please try again.');
         };
 
         ws.onclose = (event) => {
-            console.log('WebSocket closed.', event);
+            logToServer('WARN', `WebSocket closed. Code: ${event.code}, Reason: ${event.reason || 'No reason'}`);
             stopSession();
             appendSystemMessage(`Session closed. (Code: ${event.code}, Reason: ${event.reason || 'No reason provided. Check browser developer console or IAM roles.'})`);
         };
@@ -609,7 +620,7 @@ function sendSetupPayload() {
             system_instruction: {
                 parts: [
                     {
-                        text: "You are a friendly, helpful Experian UK avatar assistant. " +
+                        text: "You are a friendly, helpful Cymbal Credit avatar assistant. " +
                               "If the user asks about their own credit score, credit report, utilization, balance, late payments, active accounts, credit age, credit alerts, or other personal financial details, you MUST immediately invoke the 'query_user_credit_profile' tool. Do not guess or make up their personal data. " +
                               "Ground all answers about their personal credit info strictly on the tool response. " +
                               "For general informational questions, how-to questions, or generic credit queries (like how to boost score), ground your answers on the provided Vertex AI Search datastore data."
@@ -624,13 +635,12 @@ function sendSetupPayload() {
     ws.send(JSON.stringify(setupMsg));
 }
 
-// Handle Incoming WebSocket messages (defensively parsing both snake_case and camelCase with UI diagnostics)
 function handleServerMessage(message) {
     const isSetupComplete = message.setup_complete || message.setupComplete;
     
     // 1. Check for setupComplete
     if (isSetupComplete) {
-        console.log('Setup completed successfully by model server.');
+        logToServer('INFO', 'Setup completed successfully by model server.');
         isSessionActive = true;
         updateStatus('Ready (Tap to Disconnect)', 'connected');
         
@@ -657,7 +667,7 @@ function handleServerMessage(message) {
     if (toolCall && (toolCall.function_calls || toolCall.functionCalls)) {
         isProcessingToolCall = true; // Suspend mic input to prevent VAD interruption collisions
         const functionCalls = toolCall.function_calls || toolCall.functionCalls;
-        console.log("[Tool Call Received]", functionCalls);
+        logToServer('INFO', `[Tool Call Received] ${JSON.stringify(functionCalls)}`);
         
         const functionResponses = [];
         for (const call of functionCalls) {
@@ -668,16 +678,22 @@ function handleServerMessage(message) {
                     name: call.name,
                     response: result // Map the result object directly to Struct
                 });
+            } else {
+                functionResponses.push({
+                    id: call.id,
+                    name: call.name,
+                    response: { error: `Function ${call.name} is not implemented on the client.` }
+                });
             }
         }
         
         const responseMsg = {
-            toolResponse: {
-                functionResponses: functionResponses
+            tool_response: {
+                function_responses: functionResponses
             }
         };
         ws.send(JSON.stringify(responseMsg));
-        console.log("[Tool Response Sent]", responseMsg);
+        logToServer('INFO', `[Tool Response Sent] ${JSON.stringify(responseMsg)}`);
         appendSystemMessage("(Accessed credit profile securely)");
         return;
     }
@@ -687,7 +703,7 @@ function handleServerMessage(message) {
     if (serverContent) {
         // Handle model interruption (Barge-In)
         if (serverContent.interrupted) {
-            console.log('Server sent interrupted signal.');
+            logToServer('INFO', 'Server sent interrupted signal.');
             agentTalking = false; // Trigger playhead skip to buffer end
             appendSystemMessage('(Interrupted by user)');
             activeSender = null;

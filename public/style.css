@@ -37,11 +37,11 @@ body {
 .brand-logo {
     font-size: 26px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     letter-spacing: -1px;
 }
 
-.logo-experian {
+.logo-cymbal {
     font-style: italic;
     font-weight: 800;
 }
@@ -62,11 +62,11 @@ body {
 }
 
 .nav-link:hover {
-    color: #0056B3;
+    color: #10b981;
 }
 
 .nav-link.active {
-    color: #002855;
+    color: #0f172a;
     font-weight: 700;
 }
 
@@ -77,7 +77,7 @@ body {
     left: 0;
     width: 100%;
     height: 3px;
-    background-color: #c5007a;
+    background-color: #3b82f6;
 }
 
 .nav-cta {
@@ -99,18 +99,18 @@ body {
 }
 
 .btn-primary {
-    background-color: #0056B3;
+    background-color: #10b981;
     color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: #004085;
+    background-color: #059669;
 }
 
 .btn-secondary {
     background-color: transparent;
-    color: #002855;
-    border: 1px solid #002855;
+    color: #0f172a;
+    border: 1px solid #0f172a;
 }
 
 .btn-secondary:hover {
@@ -118,12 +118,12 @@ body {
 }
 
 .btn-magenta {
-    background-color: #c5007a;
+    background-color: #3b82f6;
     color: #ffffff;
 }
 
 .btn-magenta:hover {
-    background-color: #a00061;
+    background-color: #2563eb;
 }
 
 .btn-large {
@@ -138,7 +138,7 @@ body {
 }
 
 .text-magenta {
-    color: #c5007a;
+    color: #3b82f6;
 }
 
 /* Hero Section */
@@ -163,7 +163,7 @@ body {
 .hero-content h1 {
     font-size: 46px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     line-height: 1.2;
     margin-bottom: 20px;
 }
@@ -214,7 +214,7 @@ body {
 .score-value {
     font-size: 72px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     line-height: 1;
 }
 
@@ -230,7 +230,7 @@ body {
 
 .section-title {
     text-align: center;
-    color: #002855;
+    color: #0f172a;
     font-size: 32px;
     margin-bottom: 50px;
 }
@@ -262,7 +262,7 @@ body {
 
 .product-card h3 {
     font-size: 20px;
-    color: #002855;
+    color: #0f172a;
     margin-bottom: 15px;
 }
 
@@ -275,18 +275,18 @@ body {
 
 .card-link {
     text-decoration: none;
-    color: #0056B3;
+    color: #10b981;
     font-weight: 700;
     font-size: 15px;
 }
 
 .card-link:hover {
-    color: #002855;
+    color: #0f172a;
 }
 
 /* Footer Replica */
 .footer {
-    background-color: #002855;
+    background-color: #0f172a;
     color: #ffffff;
     padding: 60px 0 30px;
 }
@@ -334,8 +334,8 @@ body {
     width: 65px;
     height: 65px;
     border-radius: 50%;
-    background-color: #c5007a;
-    box-shadow: 0 10px 25px rgba(197, 0, 122, 0.3);
+    background-color: #3b82f6;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -360,7 +360,7 @@ body {
     right: -5px;
     bottom: -5px;
     border-radius: 50%;
-    border: 2px dashed rgba(197, 0, 122, 0.5);
+    border: 2px dashed rgba(59, 130, 246, 0.5);
     animation: pulse-spin 4s linear infinite;
 }
 
@@ -398,7 +398,7 @@ body {
 
 /* Chat Header */
 .chat-header {
-    background-color: #002855;
+    background-color: #0f172a;
     color: #ffffff;
     padding: 15px 20px;
     display: flex;
@@ -743,12 +743,12 @@ body {
 }
 
 .chat-message.user {
-    color: #002855;
+    color: #0f172a;
     font-weight: 500;
 }
 
 .chat-message.assistant {
-    color: #c5007a;
+    color: #3b82f6;
 }
 
 .chat-message .sender-label {
@@ -759,11 +759,11 @@ body {
 }
 
 .chat-message.user .sender-label {
-    color: #0056B3;
+    color: #10b981;
 }
 
 .chat-message.assistant .sender-label {
-    color: #a00061;
+    color: #2563eb;
 }
 
 .chat-message .text-content {
@@ -812,7 +812,7 @@ body {
 .dashboard-header h2 {
     font-size: 32px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     margin-bottom: 8px;
 }
 
@@ -839,7 +839,7 @@ body {
 .db-card h3 {
     font-size: 18px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     margin-bottom: 20px;
     border-bottom: 1px solid #f1f5f9;
     padding-bottom: 10px;
@@ -921,7 +921,7 @@ body {
 .factors-title {
     font-size: 22px;
     font-weight: 700;
-    color: #002855;
+    color: #0f172a;
     margin-bottom: 20px;
 }
 

@@ -20,6 +20,29 @@ class SecureBFFRequestHandler(http.server.SimpleHTTPRequestHandler):
         else:
             super().do_GET()
 
+    def do_POST(self):
+        parsed_url = urllib.parse.urlparse(self.path)
+        if parsed_url.path in ("/api/log", "/api/log/"):
+            self.handle_log_request()
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def handle_log_request(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            post_data = self.rfile.read(content_length)
+            log_data = json.loads(post_data.decode('utf-8'))
+            print(f"[CLIENT_LOG] {log_data.get('level', 'INFO')}: {log_data.get('message')}", file=sys.stderr)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "success"}).encode("utf-8"))
+        except Exception as e:
+            print(f"Error handling client log: {e}", file=sys.stderr)
+            self.send_response(500)
+            self.end_headers()
+
     def get_gcp_token(self):
         token = None
         last_err = None
@@ -93,10 +116,12 @@ class SecureBFFRequestHandler(http.server.SimpleHTTPRequestHandler):
             url = f"https://datastore.googleapis.com/v1/projects/{project_id}:lookup"
             
             lookup_payload = {
+                "databaseId": "cymbalcredit",
                 "keys": [
                     {
                         "partitionId": {
-                            "projectId": project_id
+                            "projectId": project_id,
+                            "databaseId": "cymbalcredit"
                         },
                         "path": [
                             {
@@ -113,7 +138,8 @@ class SecureBFFRequestHandler(http.server.SimpleHTTPRequestHandler):
                 data=json.dumps(lookup_payload).encode("utf-8"),
                 headers={
                     "Authorization": f"Bearer {token}",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "x-goog-request-params": f"project_id={project_id}&database_id=cymbalcredit"
                 },
                 method="POST"
             )
